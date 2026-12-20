@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:padding="20dp">
+
+    <!-- ФАЗА 1: ЗВОНОК -->
+    <LinearLayout
+        android:id="@+id/phaseRingingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvRingTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="07:30"
+            android:textColor="@color/text_primary"
+            android:textSize="68sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="40dp"
+            android:text="Пора просыпаться"
+            android:textColor="@color/text_soft"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnMuteStartGame"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Убрать звук и пройти игру"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_ink"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ФАЗА 2: ВИБРАЦИЯ + МИНИ-ИГРЫ -->
+    <LinearLayout
+        android:id="@+id/phaseGameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tvGameStage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Раунд 1 из 2 · Примеры"
+                android:textColor="@color/text_soft"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <ProgressBar
+                android:id="@+id/gameProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:progressTint="@color/accent"
+                android:progressBackgroundTint="@color/surface_2" />
+        </LinearLayout>
+
+        <!-- Раунд 1: Примеры -->
+        <LinearLayout
+            android:id="@+id/mathContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvMathKicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Пример 1 из 3"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMathExpression"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="10dp"
+                android:text="14 + 27"
+                android:textColor="@color/text_primary"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMathAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_btn_secondary"
+                android:gravity="center"
+                android:text="Введи ответ"
+                android:textColor="@color/text_muted"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMathFeedback"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginVertical="8dp"
+                android:text=""
+                android:textSize="14sp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:useDefaultMargins="true">
+
+                <Button android:id="@+id/key1" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="1" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key2" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="2" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key3" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="3" android:textColor="@color/text_primary" android:textSize="22sp" />
+
+                <Button android:id="@+id/key4" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="4" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key5" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="5" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key6" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="6" android:textColor="@color/text_primary" android:textSize="22sp" />
+
+                <Button android:id="@+id/key7" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="7" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key8" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="8" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/key9" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="9" android:textColor="@color/text_primary" android:textSize="22sp" />
+
+                <Button android:id="@+id/keyBack" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="⌫" android:textColor="@color/text_soft" android:textSize="22sp" />
+                <Button android:id="@+id/key0" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_secondary" android:text="0" android:textColor="@color/text_primary" android:textSize="22sp" />
+                <Button android:id="@+id/keySubmit" android:layout_width="0dp" android:layout_height="58dp" android:layout_columnWeight="1" android:background="@drawable/bg_btn_primary" android:text="✓" android:textColor="@color/accent_ink" android:textSize="22sp" android:textStyle="bold" />
+            </GridLayout>
+        </LinearLayout>
+
+        <!-- Раунд 2: Память 3×3 -->
+        <LinearLayout
+            android:id="@+id/memoryContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvMemKicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Память · раунд 1 из 2"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMemInstruction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="12dp"
+                android:text="Запомни порядок…"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp" />
+
+            <GridLayout
+                android:id="@+id/memoryGrid"
+                android:layout_width="288dp"
+                android:layout_height="288dp"
+                android:columnCount="3"
+                android:rowCount="3"
+                android:useDefaultMargins="true">
+
+                <Button android:id="@+id/tile0" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile1" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile2" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile3" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile4" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile5" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile6" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile7" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+                <Button android:id="@+id/tile8" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_tile_idle" />
+            </GridLayout>
+
+            <TextView
+                android:id="@+id/tvMemFeedback"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_marginTop="12dp"
+                android:text=""
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ФИНАЛ -->
+    <LinearLayout
+        android:id="@+id/phaseDoneView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Доброе утро!
+Будильник выключен"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDoneWakeTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="24dp"
+                android:text="Время пробуждения: 07:32"
+                android:textColor="@color/text_soft"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnBackToSetup"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_btn_secondary"
+                android:text="Вернуться к настройке"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
